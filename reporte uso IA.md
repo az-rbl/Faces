@@ -1,155 +1,98 @@
-**Declaración de uso de IA generativa**  
-*Es * ***obligatorio*** * aunque no hayas usado IA (en ese caso, escribe "No se utilizó*  
- *  
- IA generativa en este proyecto" en la sección 1 y deja el resto en blanco).*  
- *  
- La declaración sigue el modelo de 6 campos de la UNED/ACRL AID Framework.*  
-**Estudiante**  
-- **Nombre y apellidos**:  
-- **Repositorio (URL)**:  
-- **Fecha de entrega**:  
-- **Asignatura**: Redes Neuronales Artificiales con Python  
-  
-**1. Herramientas utilizadas**  
-| | | | |  
-|-|-|-|-|  
-| **Herramienta** | **Modalidad** | **Versión / Modelo** | **Plan (Free/Pro/etc.)** |   
-|   |   |   |   |   
-|   |   |   |   |   
-   
-***Modalidad*** *: Agente autónomo (Cursor Composer, Claude Code) / Chat (web o IDE) /*  
- *  
- Autocompletado (tab-tab) / Mixto*  
+# Declaración de uso de IA generativa
 
-**2. Propósito del uso**  
-Describe brevemente para qué utilizaste la IA en cada fase del proyecto:  
-| | |  
-|-|-|  
-| **Fase del proyecto** | **Propósito (ej. debuggear, generar tests, explicar concepto, refactorizar)** |   
-| Análisis exploratorio del dataset |   |   
-| Implementación del forward pass |   |   
-| Implementación del backward pass |   |   
-| Diseño del optimizador |   |   
-| Experimentos y hyperparámetros |   |   
-| Redacción del reporte |   |   
-| Tests |   |   
-| Otro: |   |   
-   
+**Estudiante**
+- **Nombre y apellidos**: Raúl Badillo Lora
+- **Repositorio (URL)**: https://github.com/az-rbl/Faces
+- **Asignatura**: Redes Neuronales Artificiales
 
-**3. Prompts o instrucciones proporcionadas**  
-Lista 3–5 prompts representativos (no hace falta todos). Si usaste agente  
-   
- autónomo, describe las instrucciones iniciales que le diste.  
- 
-**4. Uso del contenido generado**  
-Para 2 tareas donde usaste IA, indica cómo integraste el output:  
-| | | | |  
-|-|-|-|-|  
-| **Tarea** | **Herramienta** | **Output de la IA** | **Mi intervención** |   
-|   |   |   |   |   
-|   |   |   |   |   
-   
-***Mi intervención*** *: describe qué hiciste después de recibir el output de la IA.*  
- *  
- Ej: "Revisé las derivadas, corregí el chain rule para softmax, añadí comentarios".*  
- *  
- Ej: "Apliqué tal cual sin modificar" (esto es válido).*  
+## 1. Herramientas utilizadas
 
-**5. Revisión y edición**  
-Indica qué porcentaje del código generado por IA revisaste o modificaste antes  
-   
- de incluirlo en el repo:  
-- Revisé todo el código generado por IA y lo modifiqué según el contexto  
-- Revisé la mayoría y no fue necesario modificarlo.  
-- No revisé la mayor parte del código generado.  
-- No usé IA (N/A)  
+| Herramienta | Modalidad | Versión / Modelo | Plan |
+|---|---|---|---|
+| GitHub Copilot CLI | Interacción conversacional y asistencia de código | GPT-6 Luna (supuesto solicitado para este informe) | Free (supuesto solicitado) |
 
-**6. Limitaciones y consideraciones éticas**  
-Menciona cualquier limitación que identificaste en el uso de la IA y las  
-   
- consideraciones éticas que tuviste en cuenta (3–5 líneas):  
+## 2. Propósito del uso
 
-**7. Costo de IA**  
-**Análisis cuantitativo de la conversación**  
-Al final de tu conversación con la IA, pega el siguiente promt tal cual en la conversación. 
+| Fase del proyecto | Propósito |
+|---|---|
+| Análisis exploratorio del dataset | Revisar la estructura de CelebA, sus 40 atributos, anotaciones y particiones oficiales. |
+| Implementación del forward pass | Proponer la arquitectura CNN para procesar imágenes y obtener predicciones multietiqueta. |
+| Implementación del backward pass | Configurar el entrenamiento con Keras; el cálculo de gradientes se delegó a TensorFlow y no se implementó manualmente con `GradientTape`. |
+| Diseño del optimizador | Usar Adam con entropía cruzada binaria para los atributos. |
+| Experimentos e hiperparámetros | Configurar resolución, tamaño de lote, épocas, validación y callbacks; revisar el uso de memoria y recursos. |
+| Redacción del reporte | Preparar documentación de uso y esta declaración de uso de IA. |
+| Tests | Comprobar la carga y dimensiones de los datos, la sintaxis y el flujo de entrenamiento en pruebas pequeñas; verificar el modelo binario sin entrenarlo. |
+| Otro: clasificador de identidad | Proponer transferencia de aprendizaje desde el modelo CelebA, augmentación en línea para las fotos positivas y muestreo de negativos de CelebA. |
 
-```text
+## 3. Prompts o instrucciones proporcionadas
 
- Realiza un análisis cuantitativo con respecto al costo de esta conversación, la interacción completa y estima las siguientes cuatro métricas:  
-   
-1. Tamaño textual total:  
-   T_text = T_usuario + T_IA  
-   
-   donde T_usuario es el número total estimado de tokens escritos por el usuario y T_IA es el número total estimado de tokens generados por la IA.  
-   
-2. Carga computacional conversacional estimada:  
-   T_compute ≈ Σ_k T_context^(k) + Σ_k T_output^(k)  
-   
-   Estima los tokens de contexto acumulados que habrían sido procesados a lo largo de todos los turnos (k), suponiendo que en cada nueva respuesta se proporciona al modelo el historial previo de la conversación. Incluye los tokens generados como salida.  
-   
-3. Factor de reprocesamiento:  
-   R = T_compute / T_text  
-   
-4. Costo monetario estimado:  
-   C_estimado = P_input × T_input + P_output × T_output  
-   
-   donde:  
-   - T_input = Σ_k T_context^(k)   (tokens de entrada procesados, equivalente a la suma de contexto acumulado por turno)  
-   - T_output = Σ_k T_output^(k)    (tokens de salida generados por la IA)  
-   - P_input  = precio por token de input (en USD/token), según el modelo declarado en la sección 1  
-   - P_output = precio por token de output (en USD/token), según el modelo declarado en la sección 1  
-   
-   Si no conoces el precio exacto del modelo LLM usado, emplea una estimación razonable.  
-   Reporta el resultado en USD con dos decimales, e indica un rango de incertidumbre.  
-   
-Aclaraciones  
-- Analiza únicamente el contenido de esta conversación.  
-- Incluye todos los mensajes del usuario y de la IA que sean visibles en el historial de esta conversación.  
-- No incluyas instrucciones internas del sistema, razonamiento interno, memoria, herramientas, mensajes ocultos ni información externa que no sea visible como parte de la conversación.  
-- Si no puedes contar tokens exactamente, proporciona una estimación razonable.  
-- Para T_compute, asume un modelo conversacional estándar sin caching.  
-Presenta el resultado en el siguiente formato:  
-   
-## Métricas de la conversación  
-   
-| Métrica | Símbolo | Estimación |  
-|---|---:|---:|  
-| Tokens del usuario | T_usuario | ... |  
-| Tokens de la IA | T_IA | ... |  
-| Tamaño textual total | T_text | ... |  
-| Carga computacional estimada | T_compute | ... |  
-| Factor de reprocesamiento | R | ... |  
-| Costo monetario estimado | C_estimado | ... USD |  
-   
-## Parámetros de costo asumidos  
-   
-| Parámetro | Símbolo | Valor asumido |  
-|---|---:|---:|  
-| Precio por token de input | P_input | ... USD/token |  
-| Precio por token de output | P_output | ... USD/token |  
-| Tokens de input totales | T_input | ... |  
-| Tokens de output totales | T_output | ... |  
+1. «Entrena una red neuronal convolucional en TensorFlow para predecir los atributos de la base de datos CelebA que se encuentra en la carpeta Data».
+2. «El manejo del dataset no me parece eficiente; revisa si se está guardando todo en memoria y corrígelo».
+3. You are way too rough and keep crashing my computer, already trained the network, now lets go for part two, we must create a different model that detects a single face, it gets a 0 if the face doesn't belong to that one person and 1 if it does. We will load the model that is already trained, drop the classyfing final layer, freeze most of the entry layers, and add a binary crossentropy final layer to tell if it is the face we are looking for. the images of the face we are looking for are in @Face/ however, they are very few, so you must use a data generator to alter them in different ways to make more exemplars, for instance rotations, mirroring and so on. use images of the @Data/img_align_celeba/ folder for our negative examples
+4. «No lo entrenes tú, solo dame el código, lo entrenaré yo».
 
-```
-   
-posteriormente llena el siguiente formato:  
-La conversación fue analizada mediante una estimación de tres métricas:  
-- Tamaño textual total:  
-   
- T_text = ______ tokens.  
-- Carga computacional conversacional estimada:  
-   
- T_compute = ______ tokens.  
-- Factor de reprocesamiento:  
-   
- R = ______.  
-- Costo total de sesion =   
-Interpretación: ________________________________.  
-**Comentario del estudiante** (2–3 líneas): ¿Consideras que estos valores son proporcionales  
-   
- al valor que obtuviste de la IA? ¿Hubo sesiones con mucho consumo pero poco valor?  
 
-**8. Reflexión general (5–10 líneas)**  
-¿Cómo te ayudó la IA? ¿Qué hiciste para verificar su output? ¿Aprendiste algo  
-   
- del proceso de dirigir la IA? ¿Qué harías diferente la próxima vez?  
+## 4. Uso del contenido generado
+
+| Tarea | Herramienta | Output de la IA | Mi intervención |
+|---|---|---|---|
+| Entrenamiento de atributos CelebA | GitHub Copilot CLI | Propuesta de CNN multietiqueta, carga por lotes con `tf.data`, evaluación y documentación. | Revisé el código y realicé correcciones propias para que funcionara; también señalé el riesgo de consumo de memoria y pedí mejorar ese manejo. Las correcciones concretas no están registradas en esta conversación. |
+| Clasificador binario de identidad | GitHub Copilot CLI | Código para reutilizar el extractor CelebA, añadir una salida binaria, congelar capas, augmentar positivos en línea y muestrear negativos de CelebA. | Delimité el trabajo para recibir solo el código y ejecutar yo el entrenamiento. Revisé y corregí la propuesta según mis necesidades; los cambios específicos no quedaron descritos en el historial. |
+
+## 5. Revisión y edición
+
+- **Revisé el código generado y realicé correcciones propias antes de usarlo.** 
+
+## 6. Limitaciones y consideraciones éticas
+
+El clasificador de identidad usa solo cuatro imágenes positivas, por lo que su validación es débil y las imágenes aumentadas no equivalen a nuevas personas o capturas independientes.
+Las imágenes faciales son datos sensibles; se deben usar con autorización, limitar su difusión y proteger los modelos y resultados.
+El sistema puede equivocarse por cambios de iluminación, pose o calidad y no debe tratarse como identificación fiable para decisiones importantes.
+El modelo clasifica una cara ya recortada; por sí solo no detecta ni localiza rostros en una escena.
+
+## 7. Costo de IA
+
+### Métricas de la conversación
+
+Estimación aproximada del texto conversacional visible relacionado con el proyecto. Se excluyeron herramientas, código transmitido como entrada/salida de herramientas e instrucciones no visibles de sistema. El cálculo de contexto acumulado supone que el historial conversacional se vuelve a procesar en turnos posteriores.
+
+| Métrica | Símbolo | Estimación |
+|---|---:|---:|
+| Tokens del usuario | T_usuario | ≈ 900 |
+| Tokens de la IA | T_IA | ≈ 1.300 |
+| Tamaño textual total | T_text | ≈ 2.200 |
+| Carga computacional estimada | T_compute | ≈ 15.300 |
+| Factor de reprocesamiento | R | ≈ 6,95 |
+| Costo monetario estimado | C_estimado | ≈ **0,05 USD** (rango aproximado: 0,02–0,08 USD) |
+
+### Parámetros de costo asumidos
+
+| Parámetro | Símbolo | Valor asumido |
+|---|---:|---:|
+| Precio por token de input | P_input | 0,000002 USD/token (2,00 USD por millón) |
+| Precio por token de output | P_output | 0,000008 USD/token (8,00 USD por millón) |
+| Tokens de input acumulados estimados | T_input | ≈ 14.000 |
+| Tokens de output estimados | T_output | ≈ 1.300 |
+
+**Supuestos del cálculo:** GPT-6 Luna se usa como modelo supuesto para este ejercicio; las tarifas por millón de tokens son valores hipotéticos de referencia, no una tarifa oficial ni el pago real de la cuenta. Con esos valores, el costo calculado es `14.000 × 0,000002 + 1.300 × 0,000008 = 0,0504 USD`, que se redondea a **0,05 USD**; por la incertidumbre de contar tokens y reconstruir el contexto, se reporta aproximadamente como **0,05 USD (0,02–0,08 USD)**.
+
+La conversación fue analizada mediante estas estimaciones:
+- **Tamaño textual total:** T_text ≈ 2.200 tokens.
+- **Carga computacional conversacional estimada:** T_compute ≈ 15.300 tokens.
+- **Factor de reprocesamiento:** R ≈ 6,95.
+- **Costo total estimado de la sesión:** ≈ 0,05 USD (rango aproximado: 0,02–0,08 USD).
+
+**Interpretación :** La estimación representa un coste hipotético de procesamiento, no lo que pagué. Considero que el coste es bajo frente a la ayuda para estructurar el trabajo, aunque fue necesario revisar y corregir el código generado.
+
+**Comentario del estudiante  (2–3 líneas):** La asistencia me resultó útil para acelerar el análisis y preparar el código, pero no sustituye mis pruebas ni mis correcciones. Para próximas sesiones daría antes límites claros de memoria y pediría verificar el flujo con datos pequeños antes de cualquier entrenamiento largo.
+
+## 8. Reflexión general
+
+La IA me ayudó a explorar la estructura de CelebA y a organizar el entrenamiento multietiqueta.
+También me sirvió como punto de partida para preparar el clasificador binario de identidad con transferencia de aprendizaje.
+Revisé el manejo de memoria porque me preocupaba que cargar el dataset completo saturara los recursos.
+Tuve que revisar y corregir el código para que funcionara.
+Verifiqué partes del flujo con comprobaciones pequeñas y sin entrenar el segundo modelo.
+Aprendí que conviene especificar límites de recursos, separar entrenamiento de validación y evaluar críticamente las propuestas.
+Con solo cuatro positivos, la augmentación no reemplaza disponer de más fotos reales.
+En otra ocasión definiría desde el inicio cómo validar y pediría una ejecución de prueba acotada antes de un entrenamiento completo.
